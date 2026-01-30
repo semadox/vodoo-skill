@@ -9,14 +9,20 @@ Use `uvx vodoo` to interact with Odoo via XML-RPC. No installation required - uv
 
 ## Setup
 
-Requires environment variables (set in shell or `.env` file):
+Create `~/.config/vodoo/config.env` with credentials:
 
 ```bash
+mkdir -p ~/.config/vodoo
+cat > ~/.config/vodoo/config.env << 'EOF'
 ODOO_URL=https://your-odoo.com
 ODOO_DATABASE=your-database
 ODOO_USERNAME=your-username
 ODOO_PASSWORD=your-api-key
+EOF
+chmod 600 ~/.config/vodoo/config.env
 ```
+
+Config is loaded from (first found): `~/.config/vodoo/config.env`, `.vodoo.env`, `.env`
 
 ## Important: Always Use --no-color
 
