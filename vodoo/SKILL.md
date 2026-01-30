@@ -18,6 +18,18 @@ ODOO_USERNAME=your-username
 ODOO_PASSWORD=your-api-key
 ```
 
+## Important: Always Use --no-color
+
+**ALWAYS add `--no-color` to every vodoo command.** This disables ANSI escape codes and significantly reduces token usage.
+
+```bash
+# Correct
+uvx vodoo --no-color helpdesk list
+
+# Wrong (wastes tokens on color codes)
+uvx vodoo helpdesk list
+```
+
 ## Commands Overview
 
 | Module | Model | Description |
@@ -216,8 +228,8 @@ uvx vodoo security set-password 456 "new-password"
 ## Common Options
 
 Most commands support:
+- `--no-color` - **Required for AI usage** (put right after `vodoo`)
 - `--limit N` - Limit results
-- `--no-color` - Disable colored output (for scripts)
 - `--help` - Show command help
 
 ## Field Updates
@@ -231,7 +243,7 @@ The `set` command supports special operators for numerical fields:
 
 ## Tips
 
-1. Use `fields` command to discover available fields before updating
-2. Use `--no-color` when piping output to other commands
+1. Always use `--no-color` flag (saves tokens by removing ANSI codes)
+2. Use `fields` command to discover available fields before updating
 3. Stage names are case-sensitive and must match exactly
 4. The `model` command can access any Odoo model if you know its technical name
