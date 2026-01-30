@@ -7,23 +7,6 @@ description: Query and manage Odoo ERP data (helpdesk tickets, projects, tasks, 
 
 Use `uvx vodoo` to interact with Odoo via XML-RPC. No installation required - uvx runs it directly.
 
-## Setup
-
-Create `~/.config/vodoo/config.env` with credentials:
-
-```bash
-mkdir -p ~/.config/vodoo
-cat > ~/.config/vodoo/config.env << 'EOF'
-ODOO_URL=https://your-odoo.com
-ODOO_DATABASE=your-database
-ODOO_USERNAME=your-username
-ODOO_PASSWORD=your-api-key
-EOF
-chmod 600 ~/.config/vodoo/config.env
-```
-
-Config is loaded from (first found): `~/.config/vodoo/config.env`, `.vodoo.env`, `.env`
-
 ## Important: Always Use --no-color
 
 **ALWAYS add `--no-color` to every vodoo command.** This disables ANSI escape codes and significantly reduces token usage.
